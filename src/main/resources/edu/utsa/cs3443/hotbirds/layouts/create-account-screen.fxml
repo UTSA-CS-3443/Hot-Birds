@@ -26,7 +26,7 @@
                            </image>
                         </ImageView>
                      </graphic></Label>
-                  <Label styleClass="page-title" text="Create account">
+                  <Label styleClass="page-title" text="Create Account">
                      <VBox.margin>
                         <Insets bottom="6.0" />
                      </VBox.margin>

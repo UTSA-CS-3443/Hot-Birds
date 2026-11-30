@@ -46,7 +46,8 @@ public class UserManager {
         Objects.requireNonNull(user, "user");
         if (user.getUsername().isBlank() || user.getEmail().isBlank()
                 || !user.hasPassword() || findByUsername(user.getUsername()) != null
-                || findByEmail(user.getEmail()) != null) {
+                || findByEmail(user.getEmail()) != null
+                || isPasswordAlreadyInUse(user.getPassword())) {
             return false;
         }
 
@@ -59,6 +60,20 @@ public class UserManager {
             users.remove(user);
             throw exception;
         }
+    }
+
+    public synchronized boolean isPasswordAlreadyInUse(String password) {
+        if (password == null) {
+            return false;
+        }
+
+        String normalizedPassword = password.trim();
+        for (User user : users) {
+            if (user.passwordMatches(normalizedPassword)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public synchronized boolean deleteUser(User user) throws IOException {

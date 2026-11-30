@@ -58,6 +58,11 @@ public class CreateAccountController implements NavigationUtil.StageAware {
             return;
         }
 
+        if (userManager.isPasswordAlreadyInUse(passwordField.getText())) {
+            errorLabel.setText("That password is already in use. Choose a different password.");
+            return;
+        }
+
         User user = new User(firstNameField.getText(), lastNameField.getText(),
                 usernameField.getText(), passwordField.getText(), emailField.getText());
         try {
