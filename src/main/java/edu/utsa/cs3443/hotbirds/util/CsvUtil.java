@@ -3,14 +3,24 @@ package edu.utsa.cs3443.hotbirds.util;
 import java.util.ArrayList;
 import java.util.List;
 
-
-//The CSV rules both managers share: how a value is written out, and how a saved line is read back.
-
+/**
+ * The CSV rules both managers share: how a value is written out, and how a
+ * saved line is read back.
+ * <p>
+ * This is a utility class with only static methods, so it cannot be instantiated.
+ */
 public final class CsvUtil {
 
+    /** Prevents creating instances of this utility class. */
     private CsvUtil() { }
 
-    // Wraps a value in quotes only if it contains a comma or a quote of its own
+    /**
+     * Prepares a value to be written to a CSV file. The value is wrapped in quotes
+     * only if it contains a comma or a quote of its own; any quotes inside it are doubled.
+     *
+     * @param value the value to write
+     * @return the value, quoted if needed
+     */
     public static String quote(String value) {
         if (value.contains(",") || value.contains("\"")) {
             return "\"" + value.replace("\"", "\"\"") + "\"";
@@ -18,7 +28,13 @@ public final class CsvUtil {
         return value;
     }
 
-    // Splits one CSV line, keeping commas that sit inside quotes
+    /**
+     * Splits one CSV line into its values, keeping commas that sit inside quotes
+     * and turning doubled quotes back into single ones. Each value is trimmed.
+     *
+     * @param line one line read from a CSV file
+     * @return the values on that line, in order
+     */
     public static List<String> split(String line) {
         List<String> out = new ArrayList<>();
         StringBuilder sb = new StringBuilder();

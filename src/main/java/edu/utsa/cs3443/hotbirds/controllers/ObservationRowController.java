@@ -13,6 +13,13 @@ import javafx.scene.shape.Circle;
 import java.util.Map;
 import java.util.function.Consumer;
 
+/**
+ * Controller for a single row in the observations list ({@code observation-row.fxml}).
+ * <p>
+ * Displays one {@link Observation}'s species, count, location and date, colors the
+ * bird icon and its background circle to match the species, and passes Edit and
+ * Delete button clicks back to the screen that owns the list.
+ */
 public class ObservationRowController {
     @FXML private Label nameLabel, countLabel, locationLabel, dateLabel;
 
@@ -42,7 +49,14 @@ public class ObservationRowController {
     private Observation item;
     private Consumer<Observation> onEdit, onDelete;
 
-    // Builds row using data given by an Observation.
+    /**
+     * Fills this row with the given observation's data and remembers what to do
+     * when its Edit or Delete button is clicked.
+     *
+     * @param item     the observation to display
+     * @param onEdit   called with the observation when Edit is clicked
+     * @param onDelete called with the observation when Delete is clicked
+     */
     public void setData(Observation item, Consumer<Observation> onEdit, Consumer<Observation> onDelete) {
         this.item = item;
         this.onEdit = onEdit;
@@ -58,13 +72,21 @@ public class ObservationRowController {
         tintIcon(species);
     }
 
-    // Recolours the bird picture to match the species.
+    /**
+     * Recolours the bird picture to match the species, using a default colour
+     * if the species has none of its own.
+     *
+     * @param species the species name used to pick the colour
+     */
     private void tintIcon(String species) {
         Color tint = Color.web(ICON_COLORS.getOrDefault(species, DEFAULT_ICON));
         ColorInput block = new ColorInput(0, 0, birdIcon.getFitWidth(), birdIcon.getFitHeight(), tint);
         birdIcon.setEffect(new Blend(BlendMode.SRC_ATOP, null, block));
     }
 
+    /** Runs when this row's Edit button is clicked; passes the observation to the edit handler. */
     @FXML private void handleEdit() { onEdit.accept(item); }
+
+    /** Runs when this row's Delete button is clicked; passes the observation to the delete handler. */
     @FXML private void handleDelete() { onDelete.accept(item); }
 }

@@ -20,6 +20,13 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
+/**
+ * Controller for the "My Observations" screen ({@code my-observations.fxml}).
+ * <p>
+ * Shows the signed-in user's bird observations in a {@link ListView}, keeps the
+ * record count labels up to date, and handles adding, editing and deleting
+ * observations through popups, as well as navigating to other screens.
+ */
 public class MyObservationsController implements NavigationUtil.StageAware {
     @FXML private ListView<Observation> listView;
     @FXML private Label logLabel;      // "MAYA'S LOG" above the page title
@@ -32,12 +39,22 @@ public class MyObservationsController implements NavigationUtil.StageAware {
     private final ObservableList<Observation> observations = FXCollections.observableArrayList();
     private Stage mainStage;
 
+    /**
+     * Sets the stage this screen is displayed in, used as the owner for popups
+     * and as the target when switching screens.
+     *
+     * @param mainStage the stage showing this screen
+     */
     @FXML
     public void setMainStage(Stage mainStage) {
         this.mainStage = mainStage;
     }
 
-    // When my-observations.fxml loads: loads saved data and sets up the list
+    /**
+     * Called automatically when {@code my-observations.fxml} loads. Loads saved
+     * observations from the CSV file, fills the list with the current user's
+     * records, and sets the list up to draw each row with {@link ObservationCell}.
+     */
     @FXML
     public void initialize() {
         // Read the CSV into the manager's ArrayList
@@ -62,6 +79,12 @@ public class MyObservationsController implements NavigationUtil.StageAware {
         private Node root;                              // The row's layout
         private ObservationRowController rowController; // Controller for that layout
 
+        /**
+         * Creates a cell by loading the {@code observation-row.fxml} layout and
+         * keeping a reference to its controller.
+         *
+         * @throws RuntimeException if the row layout cannot be loaded
+         */
         ObservationCell() {
             try {
                 FXMLLoader loader = new FXMLLoader(MyObservationsController.class.getResource("/edu/utsa/cs3443/hotbirds/layouts/observation-row.fxml"));
@@ -72,7 +95,13 @@ public class MyObservationsController implements NavigationUtil.StageAware {
             }
         }
 
-        // Called by JavaFX whenever this cell is shown, scrolled to, or its data changes
+        /**
+         * Called by JavaFX whenever this cell is shown, scrolled to, or its data changes.
+         * Fills the row with the observation's data, or clears it if the cell is empty.
+         *
+         * @param item  the observation to show in this cell, or {@code null}
+         * @param empty {@code true} if this cell has no data to show
+         */
         @Override
         public void updateItem(Observation item, boolean empty) {
             super.updateItem(item, empty);
@@ -86,8 +115,11 @@ public class MyObservationsController implements NavigationUtil.StageAware {
         }
     }
 
-    //Shows only the signed-in user's observations and updates the three count labels.
-    //Called at startup and again after anything is added, edited or deleted.
+    /**
+     * Shows only the signed-in user's observations and updates the log title,
+     * profile button and the two record count labels.
+     * Called at startup and again after anything is added, edited or deleted.
+     */
     private void refreshList() {
         String username = UserManager.shared().getActiveUser();
 
@@ -110,7 +142,13 @@ public class MyObservationsController implements NavigationUtil.StageAware {
         }
     }
 
-    // The user's first name if we have it
+    /**
+     * Gets the name to show for a user: their first name if we have one,
+     * otherwise their username, or "Guest" if no one is signed in.
+     *
+     * @param username the username to look up
+     * @return the name to display
+     */
     private String displayName(String username) {
         if (username == null || username.isBlank()) {
             return "Guest";
@@ -122,13 +160,22 @@ public class MyObservationsController implements NavigationUtil.StageAware {
         return user.getFirstName();
     }
 
-    // Runs when the New Observation button or nav item is clicked
+    /**
+     * Runs when the New Observation button or nav item is clicked. Opens the
+     * add observation popup, then refreshes the list in case one was saved.
+     */
     @FXML
     private void handleAdd() {
         NavigationUtil.showPopup(mainStage, "add-observation.fxml");
         refreshList(); // the popup may have saved a new observation
     }
 
+    /**
+     * Opens the edit popup with the given observation's values already filled in,
+     * then refreshes the list if it was changed or deleted from inside the popup.
+     *
+     * @param observation the observation to edit
+     */
     @FXML
     public void edit(Observation observation) {
         // Open the edit popup with this row's values already filled in
@@ -141,6 +188,12 @@ public class MyObservationsController implements NavigationUtil.StageAware {
         listView.refresh();
     }
 
+    /**
+     * Asks the user to confirm, then deletes the given observation from the
+     * list and the CSV file.
+     *
+     * @param observation the observation to delete
+     */
     @FXML
     private void delete(Observation observation) {
         // Asks for confirmation, the popup's controller remembers whether the user confirmed
@@ -157,19 +210,31 @@ public class MyObservationsController implements NavigationUtil.StageAware {
         }
     }
 
-    //Switch to profile-screen
+    /**
+     * Opens the profile screen as a popup.
+     *
+     * @param event the button click event
+     */
     @FXML
     void handleUser(ActionEvent event) {
         NavigationUtil.showPopup(mainStage, "profile-screen.fxml");
     }
 
-    //Switch to home screen
+    /**
+     * Switches to the home screen.
+     *
+     * @param event the mouse click event
+     */
     @FXML
     void handleHomeScreen(MouseEvent event) {
         NavigationUtil.switchScreen(mainStage, "home-screen.fxml");
     }
 
-    //Logout - Switch to login-screen
+    /**
+     * Logs the current user out and switches to the login screen.
+     *
+     * @param event the button click event
+     */
     @FXML
     void handleLogout(ActionEvent event) {
         UserManager.shared().logout();
