@@ -5,7 +5,6 @@ import edu.utsa.cs3443.hotbirds.model.ObservationManager;
 import edu.utsa.cs3443.hotbirds.util.NavigationUtil;
 import edu.utsa.cs3443.hotbirds.util.ObservationForm;
 import javafx.collections.FXCollections;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
@@ -62,12 +61,12 @@ public class EditObservationController implements NavigationUtil.StageAware {
     public boolean isDeleted() { return deleted; }
 
     @FXML
-    private void handleCancel(ActionEvent event) {
+    private void handleCancel() {
         mainStage.close();
     }
 
     @FXML
-    private void handleNext(ActionEvent event) {
+    private void handleNext() {
         if (observation == null) {
             mainStage.close();
             return;
@@ -104,7 +103,7 @@ public class EditObservationController implements NavigationUtil.StageAware {
 
     // The Delete button on this screen: asks first, then removes the observation
     @FXML
-    private void handleDelete(ActionEvent event) {
+    private void handleDelete() {
         if (observation == null) {
             mainStage.close();
             return;

@@ -1,7 +1,6 @@
 package edu.utsa.cs3443.hotbirds.controllers;
 
 import edu.utsa.cs3443.hotbirds.util.NavigationUtil;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.stage.Stage;
 
@@ -20,12 +19,12 @@ public class ConfirmDeleteController implements NavigationUtil.StageAware {
     }
 
     @FXML
-    private void handleCancel(ActionEvent event) {
+    private void handleCancel() {
         mainStage.close();
     }
 
     @FXML
-    private void handleNext(ActionEvent event) {
+    private void handleNext() {
         confirmed = true;
         mainStage.close();
     }

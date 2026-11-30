@@ -5,12 +5,10 @@ import edu.utsa.cs3443.hotbirds.model.ObservationManager;
 import edu.utsa.cs3443.hotbirds.model.User;
 import edu.utsa.cs3443.hotbirds.model.UserManager;
 
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
-import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
@@ -26,8 +24,13 @@ import java.util.Map;
  * handles navigation from the dashboard to the observations list, the add-observation
  * popup, the profile popup and logging out.
  *
- * @authors Jacob Martinez, Zaid Haq, Makaila Poolas, Daniel Mormon
- *
+ * @author Jacob Martinez
+ * @author Zaid Haq
+ * @author Makaila Poolas
+ * @author Daniel Mormon
+ * @see ObservationManager
+ * @see UserManager
+ * @see NavigationUtil
  */
 public class HomeScreenController implements NavigationUtil.StageAware {
 
@@ -242,10 +245,9 @@ public class HomeScreenController implements NavigationUtil.StageAware {
     /**
      * Logs the current user out and returns to the login screen.
      *
-     * @param event the click on the logout button
      */
     @FXML
-    private void handleLogout(ActionEvent event) {
+    private void handleLogout() {
         UserManager.shared().logout();
         NavigationUtil.switchScreen(mainStage, "login-screen.fxml");
     }
@@ -253,10 +255,9 @@ public class HomeScreenController implements NavigationUtil.StageAware {
     /**
      * Switches to the My Observations screen.
      *
-     * @param event the mouse click on the observations area
      */
     @FXML
-    private void handleObservations(MouseEvent event) {
+    private void handleObservations() {
         NavigationUtil.switchScreen(mainStage, "my-observations.fxml");
     }
 
@@ -273,10 +274,9 @@ public class HomeScreenController implements NavigationUtil.StageAware {
     /**
      * Opens the profile popup for the signed-in user.
      *
-     * @param event the click on the profile (name) button
      */
     @FXML
-    private void handleUser(ActionEvent event) {
+    private void handleUser() {
         NavigationUtil.showPopup(mainStage, "profile-screen.fxml");
     }
 

@@ -7,7 +7,6 @@ import edu.utsa.cs3443.hotbirds.model.UserManager;
 import edu.utsa.cs3443.hotbirds.util.NavigationUtil;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -15,7 +14,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
-import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -213,30 +211,27 @@ public class MyObservationsController implements NavigationUtil.StageAware {
     /**
      * Opens the profile screen as a popup.
      *
-     * @param event the button click event
      */
     @FXML
-    private void handleUser(ActionEvent event) {
+    private void handleUser() {
         NavigationUtil.showPopup(mainStage, "profile-screen.fxml");
     }
 
     /**
      * Switches to the home screen.
      *
-     * @param event the mouse click event
      */
     @FXML
-    private void handleHomeScreen(MouseEvent event) {
+    private void handleHomeScreen() {
         NavigationUtil.switchScreen(mainStage, "home-screen.fxml");
     }
 
     /**
      * Logs the current user out and switches to the login screen.
      *
-     * @param event the button click event
      */
     @FXML
-    private void handleLogout(ActionEvent event) {
+    private void handleLogout() {
         UserManager.shared().logout();
         NavigationUtil.switchScreen(mainStage, "login-screen.fxml");
     }

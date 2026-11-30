@@ -3,7 +3,6 @@ package edu.utsa.cs3443.hotbirds.controllers;
 import edu.utsa.cs3443.hotbirds.model.Observation;
 import edu.utsa.cs3443.hotbirds.model.ObservationManager;
 import edu.utsa.cs3443.hotbirds.util.NavigationUtil;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
@@ -65,7 +64,7 @@ public class ConfirmObservationController implements NavigationUtil.StageAware {
     }
 
     @FXML
-    private void handleCancel(ActionEvent event) {
+    private void handleCancel() {
         // Back to the add screen, with everything the user typed still filled in
         AddObservationController add = NavigationUtil.switchScreen(mainStage, "add-observation.fxml");
         if (add != null) {
@@ -74,7 +73,7 @@ public class ConfirmObservationController implements NavigationUtil.StageAware {
     }
 
     @FXML
-    private void handleNext(ActionEvent event) {
+    private void handleNext() {
         // Confirmed: add it to the shared list and write the CSV, then close the popup
         try {
             if (pending != null) {
