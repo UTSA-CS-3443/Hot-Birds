@@ -14,6 +14,15 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
+/**
+ * Controller for the Edit Observation popup.
+ * <p>
+ * Shows an existing bird observation on a form so the user can change its
+ * species, quantity, date, time or location, or delete it. Changes are saved
+ * to the shared {@link ObservationManager} list and the CSV file. The screen
+ * that opened this popup checks {@link #isChanged()} and {@link #isDeleted()}
+ * after it closes to decide whether to refresh.
+ */
 public class EditObservationController implements NavigationUtil.StageAware {
 
     private Stage mainStage;
@@ -29,12 +38,23 @@ public class EditObservationController implements NavigationUtil.StageAware {
     private boolean changed;         // true if the edit was saved
     private boolean deleted;         // true if the user deleted it from here
 
+    /**
+     * Sets the popup window this screen is shown in, so the controller can
+     * open the delete confirmation or close the window.
+     *
+     * @param mainStage the stage that displays this popup
+     */
     @FXML
     public void setMainStage(Stage mainStage) {
         this.mainStage = mainStage;
     }
 
-    // Loads list of different birds to pick from
+    /**
+     * Sets up the form after the FXML file is loaded.
+     * <p>
+     * Fills the species list with the available birds and clears any
+     * error message.
+     */
     @FXML
     public void initialize() {
         speciesBox.setItems(FXCollections.observableArrayList(
@@ -44,7 +64,14 @@ public class EditObservationController implements NavigationUtil.StageAware {
         showError("");
     }
 
-    // Called by the list with the row that was clicked; fills the form with its current values
+    /**
+     * Sets the observation to edit and fills the form with its current values.
+     * <p>
+     * Called by the observation list with the row the user clicked. If
+     * {@code observation} is {@code null}, the form is left blank.
+     *
+     * @param observation the observation to edit
+     */
     public void setObservation(Observation observation) {
         this.observation = observation;
         if (observation == null) {
@@ -57,14 +84,38 @@ public class EditObservationController implements NavigationUtil.StageAware {
         datePicker.setValue(ObservationForm.parseDate(observation.getDate()));
     }
 
+    /**
+     * Returns whether the user saved changes to the observation.
+     *
+     * @return {@code true} if the edit was saved; {@code false} otherwise
+     */
     public boolean isChanged() { return changed; }
+
+    /**
+     * Returns whether the user deleted the observation from this screen.
+     *
+     * @return {@code true} if the observation was deleted; {@code false} otherwise
+     */
     public boolean isDeleted() { return deleted; }
 
+    /**
+     * Closes the popup without saving any changes.
+     */
     @FXML
     private void handleCancel() {
         mainStage.close();
     }
 
+    /**
+     * Checks the form, saves the changes, and closes the popup.
+     * <p>
+     * The form is checked the same way as on the Add Observation screen. If a
+     * field is missing or invalid, an error message is shown and the popup
+     * stays open. Otherwise the new values are copied onto the observation
+     * the list already holds and the CSV file is updated. If saving fails, an
+     * error message is shown and the popup stays open. If there is no
+     * observation to edit, the popup just closes.
+     */
     @FXML
     private void handleNext() {
         if (observation == null) {
@@ -101,7 +152,14 @@ public class EditObservationController implements NavigationUtil.StageAware {
         mainStage.close();
     }
 
-    // The Delete button on this screen: asks first, then removes the observation
+    /**
+     * Deletes the observation after the user confirms.
+     * <p>
+     * Opens the Confirm Delete popup. If the user cancels, nothing changes
+     * and this popup stays open. If they confirm, the observation is removed
+     * from the shared list and the CSV file, and this popup closes. If there
+     * is no observation to delete, the popup just closes.
+     */
     @FXML
     private void handleDelete() {
         if (observation == null) {
@@ -120,6 +178,14 @@ public class EditObservationController implements NavigationUtil.StageAware {
         mainStage.close();
     }
 
+    /**
+     * Shows an error message on the form.
+     * <p>
+     * Pass an empty string to clear the message. If the error label isn't
+     * available, a non-empty message is printed to the console instead.
+     *
+     * @param message the message to show, or {@code ""} to clear it
+     */
     private void showError(String message) {
         if (errorLabel != null) {
             errorLabel.setText(message);
