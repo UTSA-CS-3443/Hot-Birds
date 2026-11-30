@@ -216,7 +216,7 @@ public class MyObservationsController implements NavigationUtil.StageAware {
      * @param event the button click event
      */
     @FXML
-    void handleUser(ActionEvent event) {
+    private void handleUser(ActionEvent event) {
         NavigationUtil.showPopup(mainStage, "profile-screen.fxml");
     }
 
@@ -226,7 +226,7 @@ public class MyObservationsController implements NavigationUtil.StageAware {
      * @param event the mouse click event
      */
     @FXML
-    void handleHomeScreen(MouseEvent event) {
+    private void handleHomeScreen(MouseEvent event) {
         NavigationUtil.switchScreen(mainStage, "home-screen.fxml");
     }
 
@@ -236,7 +236,7 @@ public class MyObservationsController implements NavigationUtil.StageAware {
      * @param event the button click event
      */
     @FXML
-    void handleLogout(ActionEvent event) {
+    private void handleLogout(ActionEvent event) {
         UserManager.shared().logout();
         NavigationUtil.switchScreen(mainStage, "login-screen.fxml");
     }

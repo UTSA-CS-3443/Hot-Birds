@@ -62,12 +62,12 @@ public class EditObservationController implements NavigationUtil.StageAware {
     public boolean isDeleted() { return deleted; }
 
     @FXML
-    void handleCancel(ActionEvent event) {
+    private void handleCancel(ActionEvent event) {
         mainStage.close();
     }
 
     @FXML
-    void handleNext(ActionEvent event) {
+    private void handleNext(ActionEvent event) {
         if (observation == null) {
             mainStage.close();
             return;
@@ -104,7 +104,7 @@ public class EditObservationController implements NavigationUtil.StageAware {
 
     // The Delete button on this screen: asks first, then removes the observation
     @FXML
-    void handleDelete(ActionEvent event) {
+    private void handleDelete(ActionEvent event) {
         if (observation == null) {
             mainStage.close();
             return;

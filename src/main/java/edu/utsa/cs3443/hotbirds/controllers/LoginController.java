@@ -20,12 +20,11 @@ public class LoginController implements NavigationUtil.StageAware {
 
     private UserManager userManager = UserManager.shared();
 
+    private Stage mainStage;
+
     public void setUserManager(UserManager userManager) {
         this.userManager = userManager;
     }
-
-    private Stage mainStage;
-
 
     @FXML
     public void initialize() {

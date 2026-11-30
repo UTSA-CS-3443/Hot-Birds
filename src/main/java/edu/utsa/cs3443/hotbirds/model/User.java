@@ -89,7 +89,7 @@ public class User {
     }
 
     // Passwords are stored as plain text, so signing in is a straight comparison
-    boolean passwordMatches(String candidate) {
+    public boolean passwordMatches(String candidate) {
         return candidate != null && password.equals(candidate);
     }
 

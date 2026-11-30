@@ -65,7 +65,7 @@ public class ConfirmObservationController implements NavigationUtil.StageAware {
     }
 
     @FXML
-    void handleCancel(ActionEvent event) {
+    private void handleCancel(ActionEvent event) {
         // Back to the add screen, with everything the user typed still filled in
         AddObservationController add = NavigationUtil.switchScreen(mainStage, "add-observation.fxml");
         if (add != null) {
@@ -74,7 +74,7 @@ public class ConfirmObservationController implements NavigationUtil.StageAware {
     }
 
     @FXML
-    void handleNext(ActionEvent event) {
+    private void handleNext(ActionEvent event) {
         // Confirmed: add it to the shared list and write the CSV, then close the popup
         try {
             if (pending != null) {

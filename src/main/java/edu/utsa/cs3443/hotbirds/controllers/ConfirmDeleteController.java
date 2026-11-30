@@ -20,12 +20,12 @@ public class ConfirmDeleteController implements NavigationUtil.StageAware {
     }
 
     @FXML
-    void handleCancel(ActionEvent event) {
+    private void handleCancel(ActionEvent event) {
         mainStage.close();
     }
 
     @FXML
-    void handleNext(ActionEvent event) {
+    private void handleNext(ActionEvent event) {
         confirmed = true;
         mainStage.close();
     }
