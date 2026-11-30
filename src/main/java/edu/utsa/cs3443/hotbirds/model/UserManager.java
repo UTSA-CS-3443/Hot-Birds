@@ -12,6 +12,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+/**
+ * Loads and persists user accounts, enforces account uniqueness rules, and
+ * tracks the currently signed-in user.
+ */
 public class UserManager {
     // Holder initialization provides a lazily created, thread-safe shared manager.
     private static final class SharedInstance {
@@ -25,6 +29,7 @@ public class UserManager {
     private final List<User> users = new ArrayList<>();
     private String activeUser;
 
+    /** Loads accounts from the application's default {@code data/users.csv}. */
     public UserManager() {
         usersFile = defaultUsersFile().getAbsoluteFile();
         try {
@@ -34,14 +39,34 @@ public class UserManager {
         }
     }
 
+    /**
+     * Loads accounts from a specific CSV file.
+     *
+     * @param usersFile CSV file used to load and persist accounts
+     * @throws IOException if the file cannot be read
+     */
     public UserManager(File usersFile) throws IOException {
         setUserFile(usersFile);
     }
 
+    /**
+     * Returns the lazily initialized application-wide account manager.
+     *
+     * @return shared account manager
+     */
     public static UserManager shared() {
         return SharedInstance.INSTANCE;
     }
 
+    /**
+     * Adds an account if required fields are present and its username, email,
+     * and password are not already used. Persistence failures roll back the
+     * in-memory addition.
+     *
+     * @param user account to create
+     * @return {@code true} if the account was created, otherwise {@code false}
+     * @throws IOException if the updated account file cannot be written
+     */
     public synchronized boolean createUser(User user) throws IOException {
         Objects.requireNonNull(user, "user");
         if (user.getUsername().isBlank() || user.getEmail().isBlank()
@@ -62,6 +87,12 @@ public class UserManager {
         }
     }
 
+    /**
+     * Checks whether any existing account uses the supplied password.
+     *
+     * @param password candidate password to check
+     * @return {@code true} if an account already has that password
+     */
     public synchronized boolean isPasswordAlreadyInUse(String password) {
         if (password == null) {
             return false;
@@ -76,6 +107,14 @@ public class UserManager {
         return false;
     }
 
+    /**
+     * Removes an account and clears its active session if necessary. If saving
+     * fails, restores the account and session before propagating the error.
+     *
+     * @param user account to remove
+     * @return {@code true} if the account was found and removed
+     * @throws IOException if the updated account file cannot be written
+     */
     public synchronized boolean deleteUser(User user) throws IOException {
         int userIndex = users.indexOf(user);
         if (userIndex < 0) {
@@ -99,6 +138,13 @@ public class UserManager {
         }
     }
 
+    /**
+     * Authenticates by username or email and records the active username on success.
+     *
+     * @param usernameOrEmail account username or email
+     * @param password candidate password
+     * @return {@code true} if the credentials match an account
+     */
     public synchronized boolean login(String usernameOrEmail, String password) {
         if (usernameOrEmail == null || password == null) {
             return false;
@@ -116,10 +162,18 @@ public class UserManager {
         return true;
     }
 
+    /** Clears the active account session. */
     public synchronized void logout() {
         activeUser = null;
     }
 
+    /**
+     * Switches the account CSV and reloads its contents. The current file is
+     * retained if loading the replacement fails.
+     *
+     * @param usersFile CSV file to use
+     * @throws IOException if the file cannot be read
+     */
     public synchronized void setUserFile(File usersFile) throws IOException {
         File previousUsersFile = this.usersFile;
         this.usersFile = Objects.requireNonNull(usersFile, "usersFile")
@@ -132,11 +186,16 @@ public class UserManager {
         }
     }
 
+    /** @return the CSV file currently used for accounts */
     public synchronized File getUserFile() {
         return usersFile;
     }
 
-    // Writes the header and every account back out to the CSV
+    /**
+     * Writes the CSV header and all currently loaded accounts to disk.
+     *
+     * @throws IOException if the destination cannot be created or written
+     */
     public synchronized void updateUserFile() throws IOException {
         Path destination = usersFile.toPath();
         Path parent = destination.getParent();
@@ -152,10 +211,17 @@ public class UserManager {
         Files.write(destination, rows, StandardCharsets.UTF_8);
     }
 
+    /** @return username of the signed-in user, or {@code null} when signed out */
     public synchronized String getActiveUser() {
         return activeUser;
     }
 
+    /**
+     * Finds an account by username first, then by email, ignoring case.
+     *
+     * @param usernameOrEmail account username or email
+     * @return matching account, or {@code null} if no account matches
+     */
     public synchronized User findUser(String usernameOrEmail) {
         User user = findByUsername(usernameOrEmail);
         return user == null ? findByEmail(usernameOrEmail) : user;

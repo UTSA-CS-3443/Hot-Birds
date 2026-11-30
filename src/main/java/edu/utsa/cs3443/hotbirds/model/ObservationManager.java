@@ -12,6 +12,9 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 
+/**
+ * Loads, queries, and persists bird observations stored in a CSV file.
+ */
 public class ObservationManager {
     private static final String HEADER = "User,Species,Quantity,Time,AM or PM,Date,Location,Location Nickname";
 
@@ -21,10 +24,16 @@ public class ObservationManager {
     private final ArrayList<Observation> observationArrayList = new ArrayList<>();
     private final Path filePath;
 
+    /** Creates a manager that uses the default {@code data/observations.csv} file. */
     public ObservationManager() {
         this("data/observations.csv");
     }
 
+    /**
+     * Creates a manager that uses the specified CSV file.
+     *
+     * @param filePath path to the observations CSV
+     */
     public ObservationManager(String filePath) {
         this.filePath = Path.of(filePath);
     }
@@ -45,10 +54,20 @@ public class ObservationManager {
         return shared;
     }
 
+    /**
+     * Adds an observation to the in-memory list without writing it to disk.
+     *
+     * @param observation observation to add
+     */
     public void addObservation(Observation observation) {
         observationArrayList.add(observation);
     }
 
+    /**
+     * Replaces the in-memory observations with records read from the CSV.
+     *
+     * @throws IOException if the file exists but cannot be read
+     */
     public void loadObservations() throws IOException {
         observationArrayList.clear();
         if (!Files.exists(filePath)) {
@@ -69,6 +88,12 @@ public class ObservationManager {
         }
     }
 
+    /**
+     * Finds the first observation whose species exactly matches the argument.
+     *
+     * @param species species name to find
+     * @return first matching observation, or {@code null} if none exists
+     */
     public Observation findObservation(String species) {
         for (Observation o : observationArrayList) {
             if (o.getSpecies().equals(species)) {
@@ -78,11 +103,18 @@ public class ObservationManager {
         return null;
     }
 
+    /** @return whether an observation exists for the exact species name */
     public boolean doesObservationExist(String species) {
         return findObservation(species) != null;
     }
 
-    // Edits change the Observation object itself, so updating just means saving.
+    /**
+     * Persists changes to an observation already held by this manager.
+     *
+     * @param observation observation to save
+     * @return {@code true} if the manager contains the observation
+     * @throws IOException if the CSV cannot be written
+     */
     public boolean updateObservation(Observation observation) throws IOException {
         if (!observationArrayList.contains(observation)) {
             return false;
@@ -91,7 +123,14 @@ public class ObservationManager {
         return true;
     }
 
-    // Removes this exact observation (not every one with the same species).
+    /**
+     * Removes the specified observation and persists the new list. If writing
+     * fails, restores the observation at its original position.
+     *
+     * @param observation observation to remove
+     * @return {@code true} if the observation was found and removed
+     * @throws IOException if the CSV cannot be written
+     */
     public boolean deleteObservation(Observation observation) throws IOException {
         int index = observationArrayList.indexOf(observation);
         if (index < 0) {
@@ -107,6 +146,11 @@ public class ObservationManager {
         }
     }
 
+    /**
+     * Writes the CSV header and all in-memory observations to disk.
+     *
+     * @throws IOException if the destination cannot be created or written
+     */
     public void saveDataToFile() throws IOException {
         Path parent = filePath.getParent();
         if (parent != null) {
@@ -122,8 +166,12 @@ public class ObservationManager {
         }
     }
 
-    // Turns one saved line back into an Observation, in header order:
-    // User, Species, Quantity, Time, AM or PM, Date, Location, Location Nickname
+    /**
+     * Parses one CSV row in header order into an observation.
+     *
+     * @param line CSV row to parse
+     * @return parsed observation, or {@code null} if the row is malformed
+     */
     public Observation convertLineToObservation(String line) {
         List<String> fields = CsvUtil.split(line);
         if (fields.size() != 8) {
@@ -144,6 +192,12 @@ public class ObservationManager {
         }
     }
 
+    /**
+     * Serializes an observation into the CSV column order used by this manager.
+     *
+     * @param o observation to serialize
+     * @return CSV-formatted row
+     */
     public String convertObservationToLine(Observation o) {
         return String.join(",",
                 CsvUtil.quote(o.getObserver()), CsvUtil.quote(o.getSpecies()), String.valueOf(o.getCount()),
@@ -151,7 +205,14 @@ public class ObservationManager {
                 CsvUtil.quote(o.getAddress()), CsvUtil.quote(o.getLocation()));
     }
 
-    // Adds the observation and writes the whole list back to the CSV
+    /**
+     * Adds an observation and immediately persists the updated list. If saving
+     * fails, removes the new observation from memory before propagating the error.
+     *
+     * @param observation observation to add
+     * @return {@code true} when the observation was saved
+     * @throws IOException if the CSV cannot be written
+     */
     public boolean saveNewObservation(Observation observation) throws IOException {
         observationArrayList.add(observation);
         try {
@@ -163,7 +224,12 @@ public class ObservationManager {
         }
     }
 
-    // Only the observations logged by this user (what My Observations shows)
+    /**
+     * Returns observations logged by the specified username, ignoring case.
+     *
+     * @param username username whose observations are requested
+     * @return a new list of that user's observations; empty for {@code null}
+     */
     public ArrayList<Observation> getObservationsFor(String username) {
         ArrayList<Observation> mine = new ArrayList<>();
         if (username == null) {
@@ -177,17 +243,17 @@ public class ObservationManager {
         return mine;
     }
 
-    // How many records this user logged
+    /** @return number of observations logged by the specified username */
     public int getRecordCountFor(String username) {
         return getObservationsFor(username).size();
     }
 
-    // How many records are in the whole file, from every user
+    /** @return number of observation records across all users */
     public int getTotalRecordCount() {
         return observationArrayList.size();
     }
 
-    // Every bird counted by everyone (quantities added up, not rows)
+    /** @return total birds counted across all observation records */
     public int getTotalBirdsCounted() {
         int total = 0;
         for (Observation o : observationArrayList) {
@@ -196,8 +262,12 @@ public class ObservationManager {
         return total;
     }
 
-    // Adds up how many birds of each species everyone has logged, biggest total first.
-    // The dashboard's "Species to Watch For" card reads the first five.
+    /**
+     * Sums observation quantities by species and orders species by descending
+     * total. The returned map preserves that ordering.
+     *
+     * @return species names mapped to their total quantities, greatest first
+     */
     public LinkedHashMap<String, Integer> getBirdsBySpecies() {
 
         // Step 1: add up the quantities, one running total per species.
@@ -226,7 +296,7 @@ public class ObservationManager {
         return sorted;
     }
 
-    // How many separate sightings were logged for one species
+    /** @return number of observation records for the exact species name */
     public int getSightingCountFor(String species) {
         int count = 0;
         for (Observation o : observationArrayList) {
@@ -237,6 +307,7 @@ public class ObservationManager {
         return count;
     }
 
+    /** @return the manager's mutable in-memory observation list */
     public ArrayList<Observation> getObservationArrayList() {
         return observationArrayList;
     }

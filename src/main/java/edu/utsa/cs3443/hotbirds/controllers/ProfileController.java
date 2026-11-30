@@ -9,6 +9,7 @@ import javafx.scene.control.Label;
 import javafx.stage.Window;
 import javafx.stage.Stage;
 
+/** Displays the signed-in user's profile and handles profile-popup navigation. */
 public class ProfileController implements NavigationUtil.StageAware {
     @FXML
     private Label usernameLabel;
@@ -24,16 +25,21 @@ public class ProfileController implements NavigationUtil.StageAware {
 
     private UserManager userManager = UserManager.shared();
 
+    /** Supplies the account manager used to load profile and session data. */
     public void setUserManager(UserManager userManager) {
         this.userManager = userManager;
     }
 
-    //Sets profile-screen to the stage
+    /** Supplies the popup stage used when returning to the owning screen. */
     @FXML
     public void setMainStage(Stage mainStage) {
         this.mainStage = mainStage;
     }
 
+    /**
+     * Loads the active user's profile into the screen. If there is no active
+     * user, the profile labels are cleared.
+     */
     @FXML
     public void initialize() {
         User user = userManager.findUser(userManager.getActiveUser());
@@ -48,6 +54,12 @@ public class ProfileController implements NavigationUtil.StageAware {
         setProfileValues(user.getUsername(), name, user.getEmail());
     }
 
+    /**
+     * Ends the current session, clears the profile display, and navigates to
+     * sign-in using the owner window when available.
+     *
+     * @param event logout action event
+     */
     @FXML
     private void onLogOut(ActionEvent event) {
         userManager.logout();
@@ -64,11 +76,13 @@ public class ProfileController implements NavigationUtil.StageAware {
         }
     }
 
+    /** Closes the profile popup and returns to the screen that opened it. */
     @FXML
     private void onReturnToDashboard(ActionEvent event) {
         mainStage.close();
     }
 
+    /** Updates all profile labels, ignoring controls not present in the FXML. */
     private void setProfileValues(String username, String fullName, String email) {
         if (usernameLabel != null) usernameLabel.setText(username);
         if (fullNameLabel != null) fullNameLabel.setText(fullName);
