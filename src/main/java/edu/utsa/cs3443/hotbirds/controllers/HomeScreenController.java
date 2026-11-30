@@ -18,46 +18,78 @@ import javafx.stage.Stage;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Controller for the home screen (dashboard), loaded from {@code home-screen.fxml}.
+ * <p>
+ * Shows the signed-in user's contribution count, the community's total bird count,
+ * and a "Species to Watch For" section listing the five most-counted species via ProgressBars. It also
+ * handles navigation from the dashboard to the observations list, the add-observation
+ * popup, the profile popup and logging out.
+ *
+ * @authors Jacob Martinez, Zaid Haq, Makaila Poolas, Daniel Mormon
+ *
+ */
 public class HomeScreenController implements NavigationUtil.StageAware {
 
-    // The counts stay the lighter green; the bars use the sidebar's dark green
+    /** Text color for the species stat lines (the lighter green). */
     private static final String ACCENT = "#388e3c";
+
+    /** Fill color for the species progress bars (the sidebar's dark green). */
     private static final String BAR_COLOR = "#17352D";
 
+    /** Total number of observations the signed-in user has contributed. */
     @FXML
     private Label contributions;
-    //Total amount of observations the user has contributed
 
+    /** Total number of birds counted by the whole community. */
     @FXML
     private Label totalCount;
-    //Total amount of observations completed by the community
 
+    /** The small caption under the community total, e.g. "across 42 sightings". */
     @FXML
-    private Label totalCaption; //The small line under the community total
+    private Label totalCaption;
 
+    /** The "Name" button in the header; shows the user's first name and opens the profile. */
     @FXML
-    private Button profileButton; //The "Name" button in the header
+    private Button profileButton;
 
-    // The five rows of the "Species to Watch For" card
+    // The five rows of the "Species to Watch For" card: container, name, stat line and bar.
     @FXML private VBox speciesRow1, speciesRow2, speciesRow3, speciesRow4, speciesRow5;
     @FXML private Label speciesName1, speciesName2, speciesName3, speciesName4, speciesName5;
     @FXML private Label speciesStat1, speciesStat2, speciesStat3, speciesStat4, speciesStat5;
     @FXML private ProgressBar speciesBar1, speciesBar2, speciesBar3, speciesBar4, speciesBar5;
 
+    /** The application's main window, used for switching screens and owning popups. */
     private Stage mainStage;
 
+    /**
+     * Gives this controller the main window so it can switch screens and open popups.
+     * Called by {@link NavigationUtil} after the FXML is loaded.
+     *
+     * @param mainStage the application's main {@link Stage}
+     */
     @FXML
     public void setMainStage(Stage mainStage) {
         this.mainStage = mainStage;
     }
 
-    // Runs when home-screen.fxml loads
+    /**
+     * Called automatically by JavaFX once {@code home-screen.fxml} has loaded and all
+     * {@code @FXML} fields are injected. The refresh() method fills the dashboard with current data.
+     */
     @FXML
     public void initialize() {
         refresh();
     }
 
-    // Fills in every number on the screen from the observation data
+    /**
+     * Fills in every number on the dashboard from the current observation data:
+     * the community total and its caption, the user's contribution count, the
+     * profile button's name, and the species card.
+     * <p>
+     * Each label is null-checked so the screen still loads if a node is missing
+     * from the FXML.
+     */
     private void refresh() {
         ObservationManager manager = ObservationManager.shared();
         String username = UserManager.shared().getActiveUser();
@@ -83,8 +115,15 @@ public class HomeScreenController implements NavigationUtil.StageAware {
     }
 
 
-    //Fills the five rows of the "Species to Watch For" card from the observation data.
-    //Runs when the dashboard loads, and again after anything is added or deleted.
+    /**
+     * Fills the five rows of the "Species to Watch For" card, biggest species first.
+     * Each row shows the species name, its bird and sighting counts, and a bar showing
+     * its share of every bird counted. Rows with no species to show are hidden.
+     * <p>
+     * Runs when the dashboard loads and again after an observation is added.
+     *
+     * @param manager the observation data to read the species totals from (collected from all total users)
+     */
     private void fillSpeciesCard(ObservationManager manager) {
         if (speciesRow1 == null) {
             return; // Shows nothing if the first piece of the UI is missing.
@@ -124,18 +163,38 @@ public class HomeScreenController implements NavigationUtil.StageAware {
     }
 
 
-     // One row of the species card
-     // A record is a short way to write a class that only holds values, so these four
-     // nodes can travel together instead of being passed around separately.
+    /**
+     * One row of the "Species to Watch For" card.
+     * <p>
+     * A record (a short way to write a class that only holds values) created so these four
+     * nodes can travel together instead of being passed around separately.
+     *
+     * @param box  the container for the whole row; hidden when there is no species to show
+     * @param name the label showing the species name
+     * @param stat the label showing the bird and sighting counts
+     * @param bar  the progress bar showing the species' share of all birds counted
+     */
     private record SpeciesRow(VBox box, Label name, Label stat, ProgressBar bar) {
 
-        // Takes the row off the screen and gives its space back to the rows above
+        /**
+         * Takes the row off the screen and gives its space back to the rows above,
+         * so no gap is left in the card.
+         */
         void hide() {
             box.setVisible(false);  // stop drawing it
             box.setManaged(false);  // and stop the layout saving room for it, or a gap is left
         }
 
-        // Puts one species' numbers into this row
+        /**
+         * Shows the row and fills it with one species' numbers.
+         * The stat line reads like "37 birds across 19 sightings".
+         *
+         * @param species   the species name
+         * @param birds     total birds of this species counted by the community
+         * @param sightings number of observations that recorded this species
+         * @param share     this species' fraction of all birds counted, from 0.0 to 1.0;
+         *                  sets how far the bar fills
+         */
         void show(String species, int birds, int sightings, double share) {
             box.setVisible(true);
             box.setManaged(true);
@@ -149,13 +208,26 @@ public class HomeScreenController implements NavigationUtil.StageAware {
             bar.setStyle("-fx-accent: " + BAR_COLOR + "; -fx-control-inner-background: #FFFFFF;");
         }
 
-        // Adds the "s" only when it's needed: 1 bird / 2 birds
+        /**
+         * Joins a count and a word, adding an "s" only when needed
+         * (for example "1 bird" or "2 birds").
+         *
+         * @param count the number to show
+         * @param word  the singular form of the word
+         * @return the count followed by the singular or plural word
+         */
         private static String plural(int count, String word) {
             return count + " " + word + (count == 1 ? "" : "s");
         }
     }
 
-    // Returns the user's first name if we have it
+    /**
+     * Returns the name to show on the profile button.
+     *
+     * @param username the signed-in user's username; may be {@code null}
+     * @return the user's first name if one is saved, otherwise the username,
+     *         or {@code "Guest"} if no one is signed in
+     */
     private String displayName(String username) {
         if (username == null || username.isBlank()) {
             return "Guest";
@@ -167,25 +239,42 @@ public class HomeScreenController implements NavigationUtil.StageAware {
         return user.getFirstName();
     }
 
+    /**
+     * Logs the current user out and returns to the login screen.
+     *
+     * @param event the click on the logout button
+     */
     @FXML
     private void handleLogout(ActionEvent event) {
         UserManager.shared().logout();
         NavigationUtil.switchScreen(mainStage, "login-screen.fxml");
     }
 
-    //Switch to my-observations screen
+    /**
+     * Switches to the My Observations screen.
+     *
+     * @param event the mouse click on the observations area
+     */
     @FXML
     private void handleObservations(MouseEvent event) {
         NavigationUtil.switchScreen(mainStage, "my-observations.fxml");
     }
 
-    //Open the add-observation popup, then update the numbers it may have changed
+    /**
+     * Opens the add-observation popup and, once it closes, refreshes the dashboard
+     * so the totals and species card include any new observation.
+     */
     @FXML
     private void handleAdd() {
         NavigationUtil.showPopup(mainStage, "add-observation.fxml");
         refresh();
     }
 
+    /**
+     * Opens the profile popup for the signed-in user.
+     *
+     * @param event the click on the profile (name) button
+     */
     @FXML
     private void handleUser(ActionEvent event) {
         NavigationUtil.showPopup(mainStage, "profile-screen.fxml");
