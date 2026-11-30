@@ -78,8 +78,36 @@ public class ConfirmObservationController implements NavigationUtil.StageAware {
         }
     }
 
+    /**
+     * Returns whether the user confirmed the observation and it was saved.
+     * <p>
+     * The My Observations screen can check this to decide whether to refresh
+     * its list.
+     *
+     * @return {@code true} if the observation was added to the shared list
+     *         and written to the CSV file; {@code false} otherwise
+     */
+    public boolean isSaved() { return saved; }
+
+    /**
+     * Returns the observation waiting to be confirmed.
+     *
+     * @return the pending {@link Observation}, or {@code null} if none has been set
+     */
     public Observation getObservation() { return pending; }
 
+    /**
+     * Shows the photo for the given bird species in the image view.
+     * <p>
+     * The image is loaded from the {@link #BIRD_IMAGES} resource folder and
+     * must be named after the species, e.g. {@code "American Goldfinch.png"}.
+     * If the image can't be found, the image view is cleared and a message
+     * is printed to the console. Nothing happens if the image view or the
+     * bird type is {@code null}.
+     *
+     * @param birdType the species name, matching the image file name without
+     *                 the {@code .png} extension
+     */
     @FXML
     public void setImageView(String birdType) {
         if (birdPhoto == null || birdType == null) {
@@ -96,6 +124,12 @@ public class ConfirmObservationController implements NavigationUtil.StageAware {
         birdPhoto.setImage(new Image(stream));
     }
 
+    /**
+     * Cancels the confirmation and goes back to the Add Observation screen.
+     * <p>
+     * The pending observation is passed back so everything the user typed
+     * is still filled in.
+     */
     @FXML
     private void handleCancel() {
         // Back to the add screen, with everything the user typed still filled in
@@ -105,6 +139,14 @@ public class ConfirmObservationController implements NavigationUtil.StageAware {
         }
     }
 
+    /**
+     * Confirms the pending observation, saves it, and closes the window.
+     * <p>
+     * The observation is added to the shared {@link ObservationManager} list
+     * and written to the CSV file. The result is stored so callers can check
+     * it with {@link #isSaved()}. If writing the file fails, the stack trace
+     * is printed and the window still closes.
+     */
     @FXML
     private void handleNext() {
         // Confirmed: add it to the shared list and write the CSV, then close the popup
