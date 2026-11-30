@@ -12,24 +12,60 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.io.InputStream;
 
+/**
+ * Controller for the Confirm Observation screen.
+ * <p>
+ * Shows the user a photo of the bird for the observation they just
+ * entered. From here the user can confirm the observation, which saves it to
+ * the shared list and the CSV file, or cancel and go back to the Add
+ * Observation screen to make changes or change the species.
+ *
+ * @author Jacob Martinez
+ * @author Zaid Haq
+ * @author Makaila Poolas
+ * @author Daniel Mormon
+ */
 public class ConfirmObservationController implements NavigationUtil.StageAware {
+
+    /** Resource folder that holds one photo per bird species. */
     private static final String BIRD_IMAGES = "/edu/utsa/cs3443/hotbirds/images/birds/";
 
+    /** The stage this screen is shown in. */
     private Stage mainStage;
 
-    //Display the appropriate bird photo based on information that user entered
+    /** Shows the photo of the species the user entered. */
     @FXML private ImageView birdPhoto;
+
+    /** Shows a one-line summary of the observation for the user to view before confirmation. */
     @FXML private Label summaryLabel;
 
-    private Observation pending;  // the observation waiting to be saved
-    private boolean saved;        // true once the user confirmed and it was written
+    /** The observation waiting to be confirmed and saved. */
+    private Observation pending;
 
+    /** {@code true} once the user confirmed and the observation was written. */
+    private boolean saved;
+
+    /**
+     * Sets the stage this screen is shown in, so the controller can switch
+     * screens or close the window.
+     *
+     * @param mainStage the stage that displays this screen
+     */
     @FXML
     public void setMainStage(Stage mainStage) {
         this.mainStage = mainStage;
     }
 
-    // Called by the Add screen with the observation the user just entered
+    /**
+     * Sets the observation to confirm and fills in the screen with its details.
+     * <p>
+     * Called by the Add Observation screen with the observation the user just
+     * entered. Displays the matching bird photo and a summary showing the
+     * count, species, location and date. If {@code observation} is
+     * {@code null}, the screen is left blank.
+     *
+     * @param observation the observation the user entered
+     */
     public void setObservation(Observation observation) {
         this.pending = observation;
         if (observation == null) {
@@ -41,9 +77,6 @@ public class ConfirmObservationController implements NavigationUtil.StageAware {
                     + " at " + observation.getLocation() + " on " + observation.getDisplayDate());
         }
     }
-
-    // True only if the user confirmed; the My Observations screen checks this to refresh
-    public boolean isSaved() { return saved; }
 
     public Observation getObservation() { return pending; }
 
