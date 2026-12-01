@@ -1,6 +1,7 @@
 package edu.utsa.cs3443.hotbirds.model;
 
 import edu.utsa.cs3443.hotbirds.util.CsvUtil;
+import edu.utsa.cs3443.hotbirds.util.EmailValidator;
 
 import java.io.File;
 import java.io.IOException;
@@ -59,20 +60,22 @@ public class UserManager {
     }
 
     /**
-     * Adds an account if required fields are present and its username, email,
-     * and password are not already used. Persistence failures roll back the
-     * in-memory addition.
+     * Adds an account if required fields are present, the email is valid, and
+     * neither the username nor email is already in use. Username and email
+     * uniqueness checks are case-insensitive. Persistence failures roll back
+     * the in-memory addition.
      *
      * @param user account to create
-     * @return {@code true} if the account was created, otherwise {@code false}
+     * @return {@code true} if the account was created; {@code false} if its
+     *         fields are invalid or its username/email is already registered
      * @throws IOException if the updated account file cannot be written
      */
     public synchronized boolean createUser(User user) throws IOException {
         Objects.requireNonNull(user, "user");
         if (user.getUsername().isBlank() || user.getEmail().isBlank()
-                || !user.hasPassword() || findByUsername(user.getUsername()) != null
-                || findByEmail(user.getEmail()) != null
-                || isPasswordAlreadyInUse(user.getPassword())) {
+                || !EmailValidator.isValid(user.getEmail()) || !user.hasPassword()
+                || findByUsername(user.getUsername()) != null
+                || findByEmail(user.getEmail()) != null) {
             return false;
         }
 
@@ -85,26 +88,6 @@ public class UserManager {
             users.remove(user);
             throw exception;
         }
-    }
-
-    /**
-     * Checks whether any existing account uses the supplied password.
-     *
-     * @param password candidate password to check
-     * @return {@code true} if an account already has that password
-     */
-    public synchronized boolean isPasswordAlreadyInUse(String password) {
-        if (password == null) {
-            return false;
-        }
-
-        String normalizedPassword = password.trim();
-        for (User user : users) {
-            if (user.passwordMatches(normalizedPassword)) {
-                return true;
-            }
-        }
-        return false;
     }
 
     /**

@@ -2,6 +2,7 @@ package edu.utsa.cs3443.hotbirds.controllers;
 
 import edu.utsa.cs3443.hotbirds.model.User;
 import edu.utsa.cs3443.hotbirds.model.UserManager;
+import edu.utsa.cs3443.hotbirds.util.EmailValidator;
 import edu.utsa.cs3443.hotbirds.util.NavigationUtil;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
@@ -51,15 +52,14 @@ public class CreateAccountController implements NavigationUtil.StageAware {
         }
     }
 
+    /**
+     * Validates the form and requests account creation. The account manager
+     * rejects an email address already registered to another account.
+     */
     @FXML
     private void onCreateAccount() {
         // Do not create or persist an account until all form fields pass validation.
         if (!isInputValid()) {
-            return;
-        }
-
-        if (userManager.isPasswordAlreadyInUse(passwordField.getText())) {
-            errorLabel.setText("That password is already in use. Choose a different password.");
             return;
         }
 
@@ -110,7 +110,7 @@ public class CreateAccountController implements NavigationUtil.StageAware {
             errorLabel.setText("Name, username, email, and password are required.");
             return false;
         }
-        if (!emailField.getText().matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) {
+        if (!EmailValidator.isValid(emailField.getText())) {
             errorLabel.setText("Enter a valid email address.");
             return false;
         }
