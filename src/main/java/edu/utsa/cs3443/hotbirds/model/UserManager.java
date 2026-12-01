@@ -18,16 +18,29 @@ import java.util.Objects;
  * tracks the currently signed-in user.
  */
 public class UserManager {
-    // Holder initialization provides a lazily created, thread-safe shared manager.
+    /**
+     * Holds the shared manager. Java creates it the first time
+     * {@link #shared()} is called, and the class-loading rules make that
+     * thread-safe.
+     */
     private static final class SharedInstance {
+        /** The one manager shared by the whole application. */
         private static final UserManager INSTANCE = createDefaultManager();
     }
 
-    // The CSV's first line; written back out every save so the file stays readable
+    /**
+     * The CSV file's first line. It is written back out on every save so the
+     * file stays readable.
+     */
     private static final String HEADER = "Username,First name,Last name,Email Address,Password";
 
+    /** The CSV file that accounts are loaded from and saved to. */
     private File usersFile;
+
+    /** Every loaded account, in the same order as the file. */
     private final List<User> users = new ArrayList<>();
+
+    /** The username of the signed-in user, or {@code null} when nobody is signed in. */
     private String activeUser;
 
     /** Loads accounts from the application's default {@code data/users.csv}. */
@@ -169,7 +182,11 @@ public class UserManager {
         }
     }
 
-    /** @return the CSV file currently used for accounts */
+    /**
+     * Returns the CSV file currently used for accounts.
+     *
+     * @return the CSV file currently used for accounts
+     */
     public synchronized File getUserFile() {
         return usersFile;
     }
@@ -194,7 +211,11 @@ public class UserManager {
         Files.write(destination, rows, StandardCharsets.UTF_8);
     }
 
-    /** @return username of the signed-in user, or {@code null} when signed out */
+    /**
+     * Returns the username of the signed-in user.
+     *
+     * @return username of the signed-in user, or {@code null} when signed out
+     */
     public synchronized String getActiveUser() {
         return activeUser;
     }
@@ -210,6 +231,15 @@ public class UserManager {
         return user == null ? findByEmail(usernameOrEmail) : user;
     }
 
+    /**
+     * Reads every account from {@link #usersFile}, replacing the accounts in
+     * memory and signing out the active user. A missing file loads no
+     * accounts. Blank rows are skipped. Rows that do not have exactly five
+     * columns, or that do not make a valid account, are skipped and a message
+     * is printed for each one.
+     *
+     * @throws IOException if the file exists but cannot be read
+     */
     private void loadUsers() throws IOException {
         Path path = usersFile.toPath();
         // Build a complete replacement before changing the in-memory list, so malformed data is not partially loaded.
@@ -240,8 +270,13 @@ public class UserManager {
         activeUser = null;
     }
 
-    // Turns one CSV row into a User. The columns are read in header order:
-    // Username, First name, Last name, Email Address, Password.
+    /**
+     * Turns one CSV row into a {@link User}. The columns are read in header
+     * order: Username, First name, Last name, Email Address, Password.
+     *
+     * @param fields the row's five column values
+     * @return the account described by the row
+     */
     private static User readUser(List<String> fields) {
         String username = fields.get(0);
         String firstName = fields.get(1);
@@ -252,7 +287,13 @@ public class UserManager {
         return new User(firstName, lastName, username, password, email);
     }
 
-    // The first account with this username, or null if nobody has it
+    /**
+     * Finds the first account with this username, ignoring case and any
+     * spaces around it.
+     *
+     * @param username the username to look for
+     * @return the matching account, or {@code null} if nobody has it
+     */
     private User findByUsername(String username) {
         if (username == null) {
             return null;
@@ -266,7 +307,13 @@ public class UserManager {
         return null;
     }
 
-    // The first account with this email, or null if nobody has it
+    /**
+     * Finds the first account with this email address, ignoring case and any
+     * spaces around it.
+     *
+     * @param email the email address to look for
+     * @return the matching account, or {@code null} if nobody has it
+     */
     private User findByEmail(String email) {
         if (email == null) {
             return null;
@@ -280,7 +327,13 @@ public class UserManager {
         return null;
     }
 
-    // One account as a CSV row, in the same column order as the header
+    /**
+     * Turns one account into a CSV row, in the same column order as the
+     * header. Each value is quoted when needed.
+     *
+     * @param user the account to write
+     * @return the account as one CSV row
+     */
     private static String serialize(User user) {
         return String.join(",",
                 CsvUtil.quote(user.getUsername()), CsvUtil.quote(user.getFirstName()),
@@ -290,11 +343,21 @@ public class UserManager {
 
 
 
+    /**
+     * Returns the project's own accounts file, {@code data/users.csv}, so new
+     * sign-ups are saved where the rest of the data lives.
+     *
+     * @return the default accounts file
+     */
     private static File defaultUsersFile() {
-        // The project's own accounts file, so new sign-ups land where the rest of the data lives.
         return Path.of("data", "users.csv").toFile();
     }
 
+    /**
+     * Creates the shared manager, which loads accounts from the default file.
+     *
+     * @return a new manager that uses {@code data/users.csv}
+     */
     private static UserManager createDefaultManager() {
         return new UserManager();
     }

@@ -5,6 +5,10 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+/**
+ * Tests which email address formats {@link EmailValidator#isValid(String)}
+ * accepts and which it rejects.
+ */
 class EmailValidatorTest {
     @Test
     void acceptsEmailWithDottedDomainAndSuffix() {

@@ -5,6 +5,11 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.Locale;
 
+/**
+ * One bird sighting recorded by a user: who saw it, the species, how many
+ * birds, when (time, AM/PM and date) and where (street address and location
+ * name).
+ */
 public class Observation {
     private String observer;
     private String species;

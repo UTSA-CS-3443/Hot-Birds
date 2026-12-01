@@ -9,6 +9,10 @@ import java.nio.file.Path;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+/**
+ * Tests that {@link UserManager#createUser(User)} rejects badly formatted email
+ * addresses and addresses that are already registered, ignoring case.
+ */
 class UserManagerEmailValidationTest {
     @TempDir
     Path temporaryDirectory;
