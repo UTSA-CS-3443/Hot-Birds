@@ -1,7 +1,7 @@
 # Hot-Birds
 Project Repo for ESPI's Hot Birds Application
 ## Research
-This program is intended to be an easy way to track bird sightings. A way that allows independent researchers and bird-watchers track what birds they've seen and how often they've seen them. Although there is no central database that you can contribute to, organizations could distribute their own copies that will access a central users and observations csv file due to the open-source nature of this project.
+Scientists need your help tracking five specific bird species to determine how global warming is affecting their migration patterns. This program is intended to be an easy way for anyone outside to help contribute to the science behind declining bird populations. The user needs to record what birds (of the five) they have seen, the location, time, and how many they've sighted. With this information, the science team using this app data can better determine which species require better habitat protections to thrive.
 
 ## Build Status
 ### Current Version: 1.0 Release
@@ -11,27 +11,17 @@ We are happy to report that Hot Birds is feature complete for it's very first re
 This app runs on Java 25!
 
 ## A Video Demonstration on how to use Hot Birds
-< insert project demo video here >
+https://www.veed.io/view/dde1c86e-695e-455a-9d6c-f91f2e9347b9?source=editor&panel=share
 
-## Here is an example Java 25 class we made that showcases a functionality of our app
-
-```
-package edu.utsa.cs3443.hotbirds.model;
-
-import edu.utsa.cs3443.hotbirds.util.CsvUtil;
-
-import java.io.BufferedReader;
-import java.io.BufferedWriter;
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.List;
+## Here is the core Java 25 class that showcases a functionality of our app
 
 /**
- * Loads, queries, and persists bird observations stored in a CSV file.
+ * This class demonstrates how the bird observations are loaded, queried, and saved to the application through a CSV file.
+ * 
+ * @author Jacob Martinez
+ * @author Zaid Haq
+ * @author Makaila Poolas
+ * @author Daniel Mormon
  */
 public class ObservationManager {
     private static final String HEADER = "User,Species,Quantity,Time,AM or PM,Date,Location,Location Nickname";
