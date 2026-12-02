@@ -63,11 +63,9 @@ public class ProfileController implements NavigationUtil.StageAware {
     /**
      * Ends the current session, clears the profile display, and navigates to
      * sign-in using the owner window when available.
-     *
-     * @param event logout action event
      */
     @FXML
-    private void onLogOut(ActionEvent event) {
+    private void onLogOut() {
         userManager.logout();
         setProfileValues("", "", "");
         Window owner = mainStage.getOwner(); // Gets window that opened the profile popup.
@@ -84,7 +82,7 @@ public class ProfileController implements NavigationUtil.StageAware {
 
     /** Closes the profile popup and returns to the screen that opened it. */
     @FXML
-    private void onReturnToDashboard(ActionEvent event) {
+    private void onReturnToDashboard() {
         mainStage.close();
     }
 

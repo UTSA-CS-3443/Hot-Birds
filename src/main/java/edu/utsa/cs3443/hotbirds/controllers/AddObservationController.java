@@ -12,8 +12,6 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
-import java.time.format.DateTimeFormatter;
-
 /**
  * Controller for the Add Observation popup.
  * <p>

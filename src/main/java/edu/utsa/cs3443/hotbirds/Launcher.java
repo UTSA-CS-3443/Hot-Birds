@@ -21,7 +21,7 @@ public class Launcher {
      *
      * @param args command-line arguments, passed on to JavaFX
      */
-    public static void main(String[] args) {
+    static void main(String[] args) {
         Application.launch(HotBirdsApplication.class, args);
     }
 }
