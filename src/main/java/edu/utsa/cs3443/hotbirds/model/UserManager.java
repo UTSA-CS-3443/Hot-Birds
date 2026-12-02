@@ -16,6 +16,11 @@ import java.util.Objects;
 /**
  * Loads and persists user accounts, enforces account uniqueness rules, and
  * tracks the currently signed-in user.
+ *
+ * @author Jacob Martinez
+ * @author Zaid Haq
+ * @author Makaila Poolas
+ * @author Daniel Morman
  */
 public class UserManager {
     /**

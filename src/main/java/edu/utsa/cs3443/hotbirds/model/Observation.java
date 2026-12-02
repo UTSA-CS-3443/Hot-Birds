@@ -9,6 +9,11 @@ import java.util.Locale;
  * One bird sighting recorded by a user: who saw it, the species, how many
  * birds, when (time, AM/PM and date) and where (street address and location
  * name).
+ *
+ * @author Jacob Martinez
+ * @author Zaid Haq
+ * @author Makaila Poolas
+ * @author Daniel Morman
  */
 public class Observation {
     private String observer;

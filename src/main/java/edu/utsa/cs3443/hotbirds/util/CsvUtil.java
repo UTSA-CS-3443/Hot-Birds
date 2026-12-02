@@ -8,6 +8,11 @@ import java.util.List;
  * saved line is read back.
  * <p>
  * This is a utility class with only static methods, so it cannot be instantiated.
+ *
+ * @author Jacob Martinez
+ * @author Zaid Haq
+ * @author Makaila Poolas
+ * @author Daniel Morman
  */
 public final class CsvUtil {
 

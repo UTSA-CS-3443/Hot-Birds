@@ -24,6 +24,11 @@ import java.io.IOException;
  * Shows the signed-in user's bird observations in a {@link ListView}, keeps the
  * record count labels up to date, and handles adding, editing and deleting
  * observations through popups, as well as navigating to other screens.
+ *
+ * @author Jacob Martinez
+ * @author Zaid Haq
+ * @author Makaila Poolas
+ * @author Daniel Morman
  */
 public class MyObservationsController implements NavigationUtil.StageAware {
     @FXML private ListView<Observation> listView;

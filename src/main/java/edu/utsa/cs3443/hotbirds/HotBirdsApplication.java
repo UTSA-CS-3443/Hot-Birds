@@ -17,6 +17,11 @@ import java.util.Objects;
  * Sets up the main window with the app icons, a fixed 1024x768 size and the
  * login screen. The app always starts at the login screen because the other
  * screens show the signed-in user's name and records.
+ *
+ * @author Jacob Martinez
+ * @author Zaid Haq
+ * @author Makaila Poolas
+ * @author Daniel Morman
  */
 public class HotBirdsApplication extends Application {
 

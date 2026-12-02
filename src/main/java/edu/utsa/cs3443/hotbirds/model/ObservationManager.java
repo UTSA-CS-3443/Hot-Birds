@@ -14,6 +14,11 @@ import java.util.List;
 
 /**
  * Loads, queries, and persists bird observations stored in a CSV file.
+ *
+ * @author Jacob Martinez
+ * @author Zaid Haq
+ * @author Makaila Poolas
+ * @author Daniel Morman
  */
 public class ObservationManager {
     private static final String HEADER = "User,Species,Quantity,Time,AM or PM,Date,Location,Location Nickname";

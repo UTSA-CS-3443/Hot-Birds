@@ -18,6 +18,11 @@ import java.io.IOException;
  * Checks that every required field is filled in, that the email address is
  * valid and that both passwords match. It then asks {@link UserManager} to
  * create the account and returns to the login screen with a status message.
+ *
+ * @author Jacob Martinez
+ * @author Zaid Haq
+ * @author Makaila Poolas
+ * @author Daniel Morman
  */
 public class CreateAccountController implements NavigationUtil.StageAware {
 

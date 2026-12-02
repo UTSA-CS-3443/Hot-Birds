@@ -7,6 +7,11 @@ import java.util.regex.Pattern;
  *
  * <p>This checks formatting only; it does not verify that a mailbox exists or
  * can receive messages.</p>
+ *
+ * @author Jacob Martinez
+ * @author Zaid Haq
+ * @author Makaila Poolas
+ * @author Daniel Morman
  */
 public final class EmailValidator {
     private static final Pattern EMAIL_PATTERN = Pattern.compile(

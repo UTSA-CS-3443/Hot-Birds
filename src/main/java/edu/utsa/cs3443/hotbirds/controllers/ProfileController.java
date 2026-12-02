@@ -9,7 +9,13 @@ import javafx.scene.control.Label;
 import javafx.stage.Window;
 import javafx.stage.Stage;
 
-/** Displays the signed-in user's profile and handles profile-popup navigation. */
+/** Displays the signed-in user's profile and handles profile-popup navigation.
+ *
+ * @author Jacob Martinez
+ * @author Zaid Haq
+ * @author Makaila Poolas
+ * @author Daniel Morman
+ * */
 public class ProfileController implements NavigationUtil.StageAware {
     @FXML
     private Label usernameLabel;

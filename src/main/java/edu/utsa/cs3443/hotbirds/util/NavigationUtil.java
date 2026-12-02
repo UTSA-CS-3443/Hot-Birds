@@ -18,6 +18,11 @@ import java.util.function.Consumer;
  *   <li>{@code switchScreen} - replaces what a window is showing (dashboard -&gt; my observations)</li>
  *   <li>{@code showPopup}    - opens a modal popup on top of a window (add observation)</li>
  * </ul>
+ *
+ * @author Jacob Martinez
+ * @author Zaid Haq
+ * @author Makaila Poolas
+ * @author Daniel Morman
  */
 public class NavigationUtil {
     // Absolute path, so this class can live in any package

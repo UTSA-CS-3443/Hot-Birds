@@ -1,6 +1,12 @@
 package edu.utsa.cs3443.hotbirds.model;
 
-/** Stores the profile and sign-in information associated with one account. */
+/** Stores the profile and sign-in information associated with one account.
+ *
+ * @author Jacob Martinez
+ * @author Zaid Haq
+ * @author Makaila Poolas
+ * @author Daniel Morman
+ * */
 public class User {
     private String firstName;
     private String lastName;

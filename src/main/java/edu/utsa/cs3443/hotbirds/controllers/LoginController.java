@@ -14,6 +14,11 @@ import javafx.stage.Stage;
  * Checks the entered email and password with {@link UserManager}, opens the
  * home screen when sign-in succeeds, shows an error message when it fails, and
  * opens the create-account screen on request.
+ *
+ * @author Jacob Martinez
+ * @author Zaid Haq
+ * @author Makaila Poolas
+ * @author Daniel Morman
  */
 public class LoginController implements NavigationUtil.StageAware {
 

@@ -23,7 +23,7 @@ import java.io.InputStream;
  * @author Jacob Martinez
  * @author Zaid Haq
  * @author Makaila Poolas
- * @author Daniel Mormon
+ * @author Daniel Morman
  */
 public class ConfirmObservationController implements NavigationUtil.StageAware {
 

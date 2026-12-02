@@ -22,6 +22,11 @@ import java.io.IOException;
  * to the shared {@link ObservationManager} list and the CSV file. The screen
  * that opened this popup checks {@link #isChanged()} and {@link #isDeleted()}
  * after it closes to decide whether to refresh.
+ *
+ * @author Jacob Martinez
+ * @author Zaid Haq
+ * @author Makaila Poolas
+ * @author Daniel Morman
  */
 public class EditObservationController implements NavigationUtil.StageAware {
 

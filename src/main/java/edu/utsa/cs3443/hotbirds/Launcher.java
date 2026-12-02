@@ -8,6 +8,11 @@ import javafx.application.Application;
  * This is a separate class from {@link HotBirdsApplication} so the app can be
  * run from a plain {@code main} method, even when the JavaFX runtime is not set
  * up as a module.
+ *
+ * @author Jacob Martinez
+ * @author Zaid Haq
+ * @author Makaila Poolas
+ * @author Daniel Morman
  */
 public class Launcher {
 

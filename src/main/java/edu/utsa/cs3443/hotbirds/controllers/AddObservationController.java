@@ -26,7 +26,7 @@ import java.time.format.DateTimeFormatter;
  * @author Jacob Martinez
  * @author Zaid Haq
  * @author Makaila Poolas
- * @author Daniel Mormon
+ * @author Daniel Morman
  */
 public class AddObservationController implements NavigationUtil.StageAware {
     @FXML private ComboBox<String> speciesBox;

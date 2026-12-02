@@ -10,6 +10,11 @@ import java.time.format.DateTimeParseException;
  * Shared form helpers for the Add and Edit screens, so both read and write the
  * observation fields the same way. It turns what a user types into a model
  * Observation, so it is a helper rather than a screen or stored data.
+ *
+ * @author Jacob Martinez
+ * @author Zaid Haq
+ * @author Makaila Poolas
+ * @author Daniel Morman
  */
 public final class ObservationForm {
     /** The date format used in the CSV file, e.g. "9/2/2026". */

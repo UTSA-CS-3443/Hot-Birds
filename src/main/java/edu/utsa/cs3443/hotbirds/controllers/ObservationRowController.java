@@ -19,6 +19,11 @@ import java.util.function.Consumer;
  * Displays one {@link Observation}'s species, count, location and date, colors the
  * bird icon and its background circle to match the species, and passes Edit and
  * Delete button clicks back to the screen that owns the list.
+ *
+ * @author Jacob Martinez
+ * @author Zaid Haq
+ * @author Makaila Poolas
+ * @author Daniel Morman
  */
 public class ObservationRowController {
     @FXML private Label nameLabel, countLabel, locationLabel, dateLabel;

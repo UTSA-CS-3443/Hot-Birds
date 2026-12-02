@@ -21,7 +21,7 @@ https://www.veed.io/view/dde1c86e-695e-455a-9d6c-f91f2e9347b9?source=editor&pane
  * @author Jacob Martinez
  * @author Zaid Haq
  * @author Makaila Poolas
- * @author Daniel Mormon
+ * @author Daniel Morman
  */
 public class ObservationManager {
     private static final String HEADER = "User,Species,Quantity,Time,AM or PM,Date,Location,Location Nickname";
