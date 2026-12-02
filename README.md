@@ -335,7 +335,7 @@ public class ObservationManager {
 ```
 
 ## Tech Used
-The devolpers here at ESPI used IntelliJ IDEA Community Edition 26.3 to code the app and GitHub to upload the code of Hot Birds. We also used Figma to plan out the design language of Hot Birds.
+The developers here at ESPI used IntelliJ IDEA Community Edition 26.3 to code the app and GitHub to upload the code of Hot Birds. We also used Figma to plan out the design language of Hot Birds.
 
 ## Instructions on How to Run:
 
