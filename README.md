@@ -336,8 +336,19 @@ git clone <this repository>
 Replace the `<this repository>` with this repo's url using the code button.
 
 
-## How to use this app
+## How to Use Hot Birds
 
-First go ahead and log in or create an account to start tracking bird sightings. Once you do so, you will arrive at a dashboard landing page.
+### 1. Log in or create an account
+Sign in, or create a new account. When you create a new account, make sure you use a valid email address and that both the new passwords fields are matching.
 
-Navigating the app is fairly simple. On the sidebar you have 3 buttons. The "Dashboard" button is the one currently highlighted and shows statistics of all bird sightings across all users in the main stage. You can navigate to your observations using the "My Observations" button under the "Dashboard" button and view a list of all of your observations. Additionally, with "My Observations" selected, you can edit or delete any observation associated with your user.
+### 2. Check the Dashboard
+Once you log in, you'll arrive at the Dashboard. This page lists the five "Species to Watch For" during your travels, and a bar graph of all the sightings the community has found so far!
+
+### 3. Log a new sighting
+There's a green navigation sidebar to the left. To log a new sighting, click "New Observation" from the sidebar. A new "Add Observation" window will pop up. Fill in the species, date, time, quantity, and location, then click "Next." Make sure the bird that shows up on the next screen is the one that you saw! When the application asks you to confirm your observation, click "Confirm." If not, you can click "Cancel" and change the species.
+
+### 4. View and manage your observations
+Click "My Observations" from the sidebar to view all your observations. From there, you can edit an existing sighting, or delete one if you added it by mistake.
+
+### 5. View account details and logout
+To view your account details, simple click your name in the top right corner. If you'd like to logout, there's a logout button from there, or you can just press logout from the bottom left on the Dashboard.
