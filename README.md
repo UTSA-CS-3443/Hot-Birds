@@ -14,7 +14,7 @@ This app runs on Java 25!
 https://www.veed.io/view/dde1c86e-695e-455a-9d6c-f91f2e9347b9?source=editor&panel=share
 
 ## Here is the core Java 25 class that showcases a functionality of our app
-
+```java
 /**
  * This class demonstrates how the bird observations are loaded, queried, and saved to the application through a CSV file.
  * 
@@ -319,8 +319,7 @@ public class ObservationManager {
     public ArrayList<Observation> getObservationArrayList() {
         return observationArrayList;
     }
-
-
+   
 }
 ```
 
