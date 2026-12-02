@@ -1,5 +1,8 @@
 # Hot-Birds
 Project Repo for ESPI's Hot Birds Application
+## Authors
+Jacob Martinez, Zaid Haq, Makaila Poolas, and Daniel Morman
+
 ## Research
 Scientists need your help tracking five specific bird species to determine how global warming is affecting their migration patterns. This program is intended to be an easy way for anyone outside to help contribute to the science behind declining bird populations. The user needs to record what birds (of the five) they have seen, the location, time, and how many they've sighted. With this information, the science team using this app data can better determine which species require better habitat protections to thrive.
 
@@ -352,3 +355,6 @@ Click "My Observations" from the sidebar to view all your observations. From the
 
 ### 5. View account details and logout
 To view your account details, simple click your name in the top right corner. If you'd like to logout, there's a logout button from there, or you can just press logout from the bottom left on the Dashboard.
+
+## Any Known Issues
+Depending on the OS used, the "Go back" and "Confirm" buttons may be sized differently and potentially cut off some of the button text. We recommend using Windows for best app functionality.
